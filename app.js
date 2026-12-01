@@ -1,38 +1,93 @@
-const KEY="team_quality_compliance_v2";
-const seed={"users":[{"id":"admin","name":"غادة بلاجي","username":"admin","password":"1234","role":"admin"},{"id":"member01","name":"تولين","username":"member01","password":"1234","role":"member"},{"id":"member02","name":"جوري فواز","username":"member02","password":"1234","role":"member"},{"id":"member03","name":"لمار","username":"member03","password":"1234","role":"member"},{"id":"member04","name":"ليان المغير","username":"member04","password":"1234","role":"member"},{"id":"member05","name":"جنى سيدي","username":"member05","password":"1234","role":"member"},{"id":"member06","name":"لجين النخلي","username":"member06","password":"1234","role":"member"},{"id":"member07","name":"اسراء مختار","username":"member07","password":"1234","role":"member"},{"id":"member08","name":"رسيل الحازمي","username":"member08","password":"1234","role":"member"},{"id":"member09","name":"لمار شربيني","username":"member09","password":"1234","role":"member"},{"id":"member10","name":"جود العتيبي","username":"member10","password":"1234","role":"member"},{"id":"member11","name":"حنين عربي","username":"member11","password":"1234","role":"member"},{"id":"member12","name":"لجين المعيرفي","username":"member12","password":"1234","role":"member"},{"id":"member13","name":"اصالة الجهني","username":"member13","password":"1234","role":"member"},{"id":"member14","name":"لبنى عمر","username":"member14","password":"1234","role":"member"},{"id":"member15","name":"غرام","username":"member15","password":"1234","role":"member"},{"id":"member16","name":"سماح","username":"member16","password":"1234","role":"member"},{"id":"member17","name":"نجاح لبيب","username":"member17","password":"1234","role":"member"},{"id":"member18","name":"تالا خطيري","username":"member18","password":"1234","role":"member"},{"id":"member19","name":"سلمى الزغيبي","username":"member19","password":"1234","role":"member"},{"id":"member20","name":"محمد الحربي","username":"member20","password":"1234","role":"member"},{"id":"member21","name":"ايلاف الجهني","username":"member21","password":"1234","role":"member"},{"id":"member22","name":"فهد العرفي","username":"member22","password":"1234","role":"member"},{"id":"member23","name":"فهد الجهني","username":"member23","password":"1234","role":"member"},{"id":"member24","name":"عبدالاله وائل","username":"member24","password":"1234","role":"member"},{"id":"member25","name":"ايناس السريحي","username":"member25","password":"1234","role":"member"},{"id":"member26","name":"بدر الحربي","username":"member26","password":"1234","role":"member"},{"id":"member27","name":"مدى الجهني","username":"member27","password":"1234","role":"member"},{"id":"member28","name":"جمانة","username":"member28","password":"1234","role":"member"},{"id":"member29","name":"سارة الجهني","username":"member29","password":"1234","role":"member"},{"id":"member30","name":"العنود","username":"member30","password":"1234","role":"member"},{"id":"member31","name":"سارة حريري","username":"member31","password":"1234","role":"member"},{"id":"member32","name":"شادن","username":"member32","password":"1234","role":"member"}],"transactions":[{"id":1,"userId":"member01","type":"add","amount":37,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":2,"userId":"member02","type":"add","amount":33,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":3,"userId":"member03","type":"add","amount":11,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":4,"userId":"member04","type":"add","amount":9,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":5,"userId":"member05","type":"add","amount":5,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":6,"userId":"member06","type":"add","amount":16,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":7,"userId":"member07","type":"add","amount":29,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":8,"userId":"member08","type":"add","amount":25,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":9,"userId":"member09","type":"add","amount":2,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":10,"userId":"member10","type":"add","amount":40,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":11,"userId":"member11","type":"add","amount":12,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":12,"userId":"member12","type":"add","amount":5,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":13,"userId":"member13","type":"add","amount":23,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":14,"userId":"member14","type":"add","amount":15,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":15,"userId":"member15","type":"add","amount":6,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":16,"userId":"member16","type":"add","amount":34,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":17,"userId":"member17","type":"add","amount":4,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":18,"userId":"member18","type":"add","amount":2,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":19,"userId":"member19","type":"add","amount":22,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":20,"userId":"member20","type":"add","amount":54,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":21,"userId":"member21","type":"add","amount":18,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":22,"userId":"member22","type":"add","amount":10,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":23,"userId":"member23","type":"add","amount":2,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":24,"userId":"member24","type":"add","amount":5,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":25,"userId":"member25","type":"add","amount":5,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":26,"userId":"member26","type":"add","amount":5,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":27,"userId":"member27","type":"add","amount":13,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":28,"userId":"member28","type":"add","amount":2,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":29,"userId":"member29","type":"add","amount":14,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":30,"userId":"member30","type":"add","amount":2,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":31,"userId":"member31","type":"add","amount":4,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"},{"id":32,"userId":"member32","type":"add","amount":4,"reason":"رصيد افتتاحي مستورد من ملف احتساب النقاط (تاريخ الاستحقاق التفصيلي غير محدد)","date":"2026-12-01T12:00:00"}]};
-let db=loadDB(),currentUser=null,currentPage="overview";
-function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){return JSON.parse(JSON.stringify(seed))}}
-function saveDB(){localStorage.setItem(KEY,JSON.stringify(db))}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function members(){return db.users.filter(u=>u.role==="member")}
-function pointsFor(id){return db.transactions.filter(t=>t.userId===id).reduce((n,t)=>n+(t.type==="add"?t.amount:-t.amount),0)}
-function myTransactions(){return db.transactions.filter(t=>t.userId===currentUser.id).sort((a,b)=>new Date(b.date)-new Date(a.date))}
-function fmtDate(d){return new Date(d).toLocaleDateString("ar-SA",{day:"numeric",month:"short",year:"numeric"})}
-function fmtShort(d){return new Date(d).toLocaleDateString("ar-SA",{day:"numeric",month:"short"})}
-function initials(name){return (name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("")}
-function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
-function login(user){currentUser=user;document.getElementById("loginScreen").classList.add("hidden");document.getElementById("appShell").classList.remove("hidden");document.getElementById("topName").textContent=user.name;document.getElementById("topAvatar").textContent=initials(user.name);document.getElementById("topRole").textContent=user.role==="admin"?"قائدة الفريق":"عضو في الفريق";document.getElementById("todayDate").textContent=new Date().toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long"});document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",user.role!=="admin"));document.getElementById("memberSummary").classList.toggle("hidden",user.role==="admin");document.getElementById("adminStats").classList.toggle("hidden",user.role!=="admin");document.getElementById("heroTitle").textContent=user.role==="admin"?"نحو إنجاز أكبر، معًا.":"كل خطوة من إنجازك تصنع أثرًا.";document.getElementById("heroSubtitle").textContent=user.role==="admin"?"تابعي التقدم، احتفي بالجهود، واصنعي أثرًا يستمر.":"تابعي رصيد نقاطك وسجل مشاركاتك بكل وضوح.";document.getElementById("welcomeHeading").textContent=user.role==="admin"?"مرحبًا، "+user.name+" 👋":"أهلًا، "+user.name+" 👋";document.getElementById("activityDescription").textContent=user.role==="admin"?"سجل عمليات النقاط المسجلة لجميع أعضاء الفريق.":"يعرض هذا السجل عمليات النقاط الخاصة بحسابك فقط.";document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",user.role!=="admin"));document.querySelectorAll(".nav-item.admin-only").forEach(el=>el.classList.toggle("hidden",user.role!=="admin"));goPage("overview");renderAll()}
-function doLogin(){const username=document.getElementById("loginName").value.trim().toLowerCase(),password=document.getElementById("loginPassword").value;const user=db.users.find(u=>u.username.toLowerCase()===username&&u.password===password);if(!user){document.getElementById("loginError").textContent="بيانات الدخول غير صحيحة. تحققي من الاسم وكلمة المرور.";return}document.getElementById("loginError").textContent="";login(user)}
-document.getElementById("loginBtn").addEventListener("click",doLogin);document.getElementById("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
-document.getElementById("demoAdmin").onclick=()=>login(db.users.find(u=>u.id==="admin"));
-document.getElementById("demoMember").onclick=()=>login(db.users.find(u=>u.id==="member01"));
-document.getElementById("logoutBtn").onclick=()=>{currentUser=null;document.getElementById("appShell").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");document.getElementById("loginName").value="";document.getElementById("loginPassword").value=""};
-function goPage(page){if(!currentUser)return;if(currentUser.role!=="admin"&&["members","points"].includes(page))page="overview";currentPage=page;const titles={overview:"نظرة عامة",members:"الأعضاء",points:"إدارة النقاط",activity:"سجل النشاط"};document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(page+"Page").classList.remove("hidden");document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.page===page));document.getElementById("pageTitle").textContent=titles[page];}
-document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>goPage(n.dataset.page)));document.querySelectorAll("[data-goto]").forEach(n=>n.addEventListener("click",()=>goPage(n.dataset.goto)));
-function renderAll(){renderStats();renderActivity();renderLeaderboard();renderMembers();renderMemberSummary();fillMemberSelect()}
-function renderStats(){const total=members().reduce((s,m)=>s+pointsFor(m.id),0);document.getElementById("totalPoints").textContent=total.toLocaleString("en");document.getElementById("memberCount").textContent=members().length;document.getElementById("transactionCount").textContent=db.transactions.length;document.getElementById("averagePoints").textContent=members().length?Math.round(total/members().length):0}
-function activityHTML(t){const u=db.users.find(x=>x.id===t.userId);const add=t.type==="add";return `<div class="activity-item"><div class="activity-symbol ${t.type}">${add?"＋":"−"}</div><div class="activity-copy"><b>${esc(u?.name||"عضو محذوف")}</b><small>${esc(t.reason)} · ${fmtDate(t.date)}</small></div><div class="activity-points ${t.type}">${add?"+":"−"}${t.amount} نقطة</div></div>`}
-function renderActivity(){const list=(currentUser.role==="admin"?db.transactions:myTransactions()).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));document.getElementById("overviewActivity").innerHTML=list.length?list.slice(0,4).map(activityHTML).join(""):'<div class="empty-state">لا توجد تحديثات حتى الآن.</div>';filterFullActivity()}
-function filterFullActivity(){const q=(document.getElementById("activitySearch")?.value||"").trim().toLowerCase();const list=(currentUser.role==="admin"?db.transactions:myTransactions()).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).filter(t=>{const u=db.users.find(x=>x.id===t.userId);return (u?.name+" "+t.reason).toLowerCase().includes(q)});document.getElementById("fullActivity").innerHTML=list.length?list.map(activityHTML).join(""):'<div class="empty-state">لا توجد عمليات مطابقة.</div>';document.getElementById("activityCount").textContent=list.length+" عملية"}
-document.getElementById("activitySearch").addEventListener("input",filterFullActivity);
-function renderLeaderboard(){const sorted=members().map(m=>({m,p:pointsFor(m.id)})).sort((a,b)=>b.p-a.p);document.getElementById("leaderboardBody").innerHTML=sorted.map((x,i)=>`<tr><td><span class="rank">#${i+1}</span></td><td><div class="person-cell"><span class="person-avatar">${esc(initials(x.m.name))}</span><b>${esc(x.m.name)}</b></div></td><td><b>${x.p}</b> نقطة</td><td><span class="level-pill">${x.p>=30?"إنجاز متميز":x.p>=15?"متفاعل":"بداية الإنجاز"}</span></td></tr>`).join("")||'<tr><td colspan="4">لا يوجد أعضاء.</td></tr>'}
-function renderMembers(){if(currentUser.role!=="admin")return;const q=(document.getElementById("memberSearch").value||"").toLowerCase();const arr=members().filter(m=>m.name.toLowerCase().includes(q));document.getElementById("membersTotal").textContent=arr.length+" أعضاء";document.getElementById("membersGrid").innerHTML=arr.map(m=>`<article class="member-card"><div class="member-card-top"><span class="person-avatar">${esc(initials(m.name))}</span><div><b>${esc(m.name)}</b><small>@${esc(m.username)}</small></div></div><div class="member-card-points"><div><strong>${pointsFor(m.id)}</strong><small> نقطة</small></div><button data-member-points="${m.id}">إضافة نقاط +</button></div></article>`).join("")||'<div class="empty-state">لم يتم العثور على أعضاء.</div>';document.querySelectorAll("[data-member-points]").forEach(b=>b.onclick=()=>{document.getElementById("pointMember").value=b.dataset.memberPoints;goPage("points")})}
-document.getElementById("memberSearch").addEventListener("input",renderMembers);
-function renderMemberSummary(){if(currentUser.role!=="member")return;const ts=myTransactions();document.getElementById("myPoints").textContent=pointsFor(currentUser.id);document.getElementById("memberWelcome").textContent="أهلًا "+currentUser.name+"!";const sorted=members().slice().sort((a,b)=>pointsFor(b.id)-pointsFor(a.id));document.getElementById("myRank").textContent="#"+(sorted.findIndex(m=>m.id===currentUser.id)+1);document.getElementById("myTransactions").textContent=ts.length;document.getElementById("myLastDate").textContent=ts.length?"1 ديسمبر 2026":"—"}
-function fillMemberSelect(){if(currentUser.role!=="admin")return;document.getElementById("pointMember").innerHTML=members().map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")}
-document.getElementById("addMemberBtn").onclick=()=>document.getElementById("memberModal").classList.remove("hidden");
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.close).classList.add("hidden")));
-document.getElementById("memberForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("newMemberName").value.trim(),username=document.getElementById("newMemberEmail").value.trim().toLowerCase(),password=document.getElementById("newMemberPassword").value;if(db.users.some(u=>u.username.toLowerCase()===username)){toast("اسم الدخول مستخدم مسبقًا.");return}db.users.push({id:"m"+Date.now(),name,username,password,role:"member"});saveDB();e.target.reset();document.getElementById("memberModal").classList.add("hidden");renderAll();toast("تمت إضافة العضو بنجاح.")});
-document.querySelectorAll('input[name="pointType"]').forEach(r=>r.addEventListener("change",()=>{document.getElementById("addOption").classList.toggle("selected",r.value==="add"&&r.checked);document.getElementById("deductOption").classList.toggle("selected",r.value==="deduct"&&r.checked)}));
-document.getElementById("pointsForm").addEventListener("submit",e=>{e.preventDefault();const userId=document.getElementById("pointMember").value,type=document.querySelector('input[name="pointType"]:checked').value,amount=Number(document.getElementById("pointAmount").value),reason=document.getElementById("pointReason").value.trim();if(!userId||!Number.isInteger(amount)||amount<1||!reason)return;if(type==="deduct"&&pointsFor(userId)<amount){toast("لا يمكن خصم نقاط أكثر من رصيد العضو.");return}db.transactions.push({id:Date.now(),userId,type,amount,reason,date:new Date().toISOString()});saveDB();e.target.reset();document.getElementById("addOption").classList.add("selected");document.getElementById("deductOption").classList.remove("selected");renderAll();toast(type==="add"?"تمت إضافة النقاط بنجاح.":"تم خصم النقاط بنجاح.")});
-if(!localStorage.getItem(KEY))saveDB();
+(() => {
+  const cfg = window.APP_CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const loginMessage = $("loginMessage");
+  if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY ||
+      cfg.SUPABASE_URL.includes("PASTE_") || cfg.SUPABASE_ANON_KEY.includes("PASTE_")) {
+    loginMessage.textContent = "يلزم ربط الموقع بمشروع Supabase أولًا عبر ملف config.js.";
+    $("enterBtn").disabled = true;
+    return;
+  }
+
+  const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+  const initials = s => String(s || "؟").trim().split(/\s+/).slice(0,2).map(x => x[0]).join("");
+  const dateFmt = s => new Date(s).toLocaleDateString("ar-SA",{day:"numeric",month:"short",year:"numeric"});
+
+  function normalizePhone(raw) {
+    let p = String(raw || "").replace(/[\s()-]/g, "");
+    if (/^05\d{8}$/.test(p)) return "+966" + p.slice(1);
+    if (/^5\d{8}$/.test(p)) return "+966" + p;
+    if (/^9665\d{8}$/.test(p)) return "+" + p;
+    if (/^\+9665\d{8}$/.test(p)) return p;
+    throw new Error("اكتبي رقم جوال سعودي صحيحًا مثل 05XXXXXXXX.");
+  }
+
+  function level(points) {
+    return points >= 30 ? "إنجاز متميز" : points >= 15 ? "متفاعلة" : "بداية الإنجاز";
+  }
+
+  async function enter() {
+    loginMessage.textContent = "";
+    $("enterBtn").disabled = true;
+    $("enterBtn").textContent = "جارٍ البحث...";
+    try {
+      const phone = normalizePhone($("phoneInput").value);
+      const [{ data: member, error: memberError }, { data: board, error: boardError }] = await Promise.all([
+        sb.rpc("lookup_team_member", { p_phone: phone }),
+        sb.rpc("get_team_leaderboard")
+      ]);
+      if (memberError) throw memberError;
+      if (boardError) throw boardError;
+      if (!member || !member.found) throw new Error("هذا الرقم غير مسجل. تواصلي مع قائدة الفريق لإضافته.");
+      const leaderboard = board || [];
+      const rank = leaderboard.findIndex(m => m.display_name === member.display_name && Number(m.points_total) === Number(member.points_total)) + 1;
+
+      $("topName").textContent = member.display_name;
+      $("topAvatar").textContent = initials(member.display_name);
+      $("welcomeHeading").textContent = `مرحبًا، ${member.display_name} 👋`;
+      $("memberWelcome").textContent = `أهلًا ${member.display_name}!`;
+      $("myPoints").textContent = Number(member.points_total).toLocaleString("en");
+      $("myRank").textContent = rank > 0 ? `#${rank}` : "—";
+      $("myTransactions").textContent = (member.history || []).length;
+      $("todayDate").textContent = new Date().toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long"});
+
+      $("leaderboardBody").innerHTML = leaderboard.map((m,i) => `
+        <tr>
+          <td><span class="rank">#${i+1}</span></td>
+          <td><div class="person-cell"><span class="person-avatar">${esc(initials(m.display_name))}</span><b>${esc(m.display_name)}</b></div></td>
+          <td><b>${Number(m.points_total).toLocaleString("en")}</b> نقطة</td>
+          <td><span class="level-pill">${level(Number(m.points_total))}</span></td>
+        </tr>`).join("") || '<tr><td colspan="4">لا توجد عضوات مسجلات بعد.</td></tr>';
+
+      $("myActivity").innerHTML = (member.history || []).map(t => {
+        const positive = Number(t.delta) > 0;
+        return `<div class="activity-item">
+          <div class="activity-symbol ${positive ? "add" : "deduct"}">${positive ? "＋" : "−"}</div>
+          <div class="activity-copy"><b>${positive ? "إضافة نقاط" : "خصم نقاط"}</b><small>${esc(t.reason)} · ${dateFmt(t.created_at)}</small></div>
+          <div class="activity-points ${positive ? "add" : "deduct"}">${positive ? "+" : ""}${t.delta} نقطة</div>
+        </div>`;
+      }).join("") || '<div class="empty-state">لا توجد عمليات نقاط مسجلة حتى الآن.</div>';
+
+      $("loginScreen").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+    } catch (e) {
+      loginMessage.textContent = e.message || "تعذر جلب البيانات. حاولي مرة أخرى.";
+    } finally {
+      $("enterBtn").disabled = false;
+      $("enterBtn").innerHTML = 'عرض نقاطي <span>←</span>';
+    }
+  }
+
+  $("enterBtn").addEventListener("click", enter);
+  $("phoneInput").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+  $("logoutBtn").addEventListener("click", () => {
+    $("appShell").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+    $("phoneInput").value = "";
+    loginMessage.textContent = "";
+    $("phoneInput").focus();
+  });
+})();

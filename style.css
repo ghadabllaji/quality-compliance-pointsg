@@ -3,3 +3,7 @@
 @media(max-width:760px){.sidebar{width:66px;padding:18px 8px}.side-brand{justify-content:center;padding:0 0 28px}.side-brand>div:last-child,.side-label,.nav-item:not(.active){display:none}.nav-item{justify-content:center;padding:12px 4px;font-size:0}.nav-item span{font-size:19px}.support-card{display:none}.logout-btn{font-size:0;text-align:center;padding:12px 0}.logout-btn span{font-size:18px;margin:0}.main-area{width:calc(100% - 66px);margin-right:66px}.topbar{height:78px;padding:0 14px}.top-actions{gap:8px}.date-chip{display:none}.content{padding:17px 13px}.hero-banner{padding:20px}.hero-banner h2{font-size:18px}.hero-symbol{font-size:50px;margin-left:5px}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-card strong{font-size:22px}.member-summary,.points-layout{grid-template-columns:1fr}.members-grid{grid-template-columns:1fr}.section-row h3{font-size:14px}.page-heading{font-size:15px}.breadcrumb{font-size:9px}.user-chip small{font-size:8px}.user-chip b{font-size:10px}.avatar{width:31px;height:31px}.login-card{padding:27px 22px}.toolbar{align-items:stretch;flex-direction:column}.search-field{max-width:none}.page-section-head{align-items:flex-start;gap:10px}.page-section-head .btn{white-space:nowrap;padding:10px}.member-mini-stats{gap:24px}}
 
 .member-mini-stats>div:first-child b{color:var(--gold)}
+
+/* Phone-only edition */
+.otp-field{letter-spacing:8px;text-align:center;font:700 24px Manrope}
+#enterBtn:disabled{opacity:.65;cursor:wait}
