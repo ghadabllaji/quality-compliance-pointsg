@@ -1,93 +1,14 @@
-(() => {
-  const cfg = window.APP_CONFIG || {};
-  const $ = id => document.getElementById(id);
-  const loginMessage = $("loginMessage");
-  if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY ||
-      cfg.SUPABASE_URL.includes("PASTE_") || cfg.SUPABASE_ANON_KEY.includes("PASTE_")) {
-    loginMessage.textContent = "يلزم ربط الموقع بمشروع Supabase أولًا عبر ملف config.js.";
-    $("enterBtn").disabled = true;
-    return;
-  }
-
-  const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-  const initials = s => String(s || "؟").trim().split(/\s+/).slice(0,2).map(x => x[0]).join("");
-  const dateFmt = s => new Date(s).toLocaleDateString("ar-SA",{day:"numeric",month:"short",year:"numeric"});
-
-  function normalizePhone(raw) {
-    let p = String(raw || "").replace(/[\s()-]/g, "");
-    if (/^05\d{8}$/.test(p)) return "+966" + p.slice(1);
-    if (/^5\d{8}$/.test(p)) return "+966" + p;
-    if (/^9665\d{8}$/.test(p)) return "+" + p;
-    if (/^\+9665\d{8}$/.test(p)) return p;
-    throw new Error("اكتبي رقم جوال سعودي صحيحًا مثل 05XXXXXXXX.");
-  }
-
-  function level(points) {
-    return points >= 30 ? "إنجاز متميز" : points >= 15 ? "متفاعلة" : "بداية الإنجاز";
-  }
-
-  async function enter() {
-    loginMessage.textContent = "";
-    $("enterBtn").disabled = true;
-    $("enterBtn").textContent = "جارٍ البحث...";
-    try {
-      const phone = normalizePhone($("phoneInput").value);
-      const [{ data: member, error: memberError }, { data: board, error: boardError }] = await Promise.all([
-        sb.rpc("lookup_team_member", { p_phone: phone }),
-        sb.rpc("get_team_leaderboard")
-      ]);
-      if (memberError) throw memberError;
-      if (boardError) throw boardError;
-      if (!member || !member.found) throw new Error("هذا الرقم غير مسجل. تواصلي مع قائدة الفريق لإضافته.");
-      const leaderboard = board || [];
-      const rank = leaderboard.findIndex(m => m.display_name === member.display_name && Number(m.points_total) === Number(member.points_total)) + 1;
-
-      $("topName").textContent = member.display_name;
-      $("topAvatar").textContent = initials(member.display_name);
-      $("welcomeHeading").textContent = `مرحبًا، ${member.display_name} 👋`;
-      $("memberWelcome").textContent = `أهلًا ${member.display_name}!`;
-      $("myPoints").textContent = Number(member.points_total).toLocaleString("en");
-      $("myRank").textContent = rank > 0 ? `#${rank}` : "—";
-      $("myTransactions").textContent = (member.history || []).length;
-      $("todayDate").textContent = new Date().toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long"});
-
-      $("leaderboardBody").innerHTML = leaderboard.map((m,i) => `
-        <tr>
-          <td><span class="rank">#${i+1}</span></td>
-          <td><div class="person-cell"><span class="person-avatar">${esc(initials(m.display_name))}</span><b>${esc(m.display_name)}</b></div></td>
-          <td><b>${Number(m.points_total).toLocaleString("en")}</b> نقطة</td>
-          <td><span class="level-pill">${level(Number(m.points_total))}</span></td>
-        </tr>`).join("") || '<tr><td colspan="4">لا توجد عضوات مسجلات بعد.</td></tr>';
-
-      $("myActivity").innerHTML = (member.history || []).map(t => {
-        const positive = Number(t.delta) > 0;
-        return `<div class="activity-item">
-          <div class="activity-symbol ${positive ? "add" : "deduct"}">${positive ? "＋" : "−"}</div>
-          <div class="activity-copy"><b>${positive ? "إضافة نقاط" : "خصم نقاط"}</b><small>${esc(t.reason)} · ${dateFmt(t.created_at)}</small></div>
-          <div class="activity-points ${positive ? "add" : "deduct"}">${positive ? "+" : ""}${t.delta} نقطة</div>
-        </div>`;
-      }).join("") || '<div class="empty-state">لا توجد عمليات نقاط مسجلة حتى الآن.</div>';
-
-      $("loginScreen").classList.add("hidden");
-      $("appShell").classList.remove("hidden");
-    } catch (e) {
-      loginMessage.textContent = e.message || "تعذر جلب البيانات. حاولي مرة أخرى.";
-    } finally {
-      $("enterBtn").disabled = false;
-      $("enterBtn").innerHTML = 'عرض نقاطي <span>←</span>';
-    }
-  }
-
-  $("enterBtn").addEventListener("click", enter);
-  $("phoneInput").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
-  $("logoutBtn").addEventListener("click", () => {
-    $("appShell").classList.add("hidden");
-    $("loginScreen").classList.remove("hidden");
-    $("phoneInput").value = "";
-    loginMessage.textContent = "";
-    $("phoneInput").focus();
-  });
-})();
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const db=supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_ANON_KEY);let members=[],activities=[],scores=[];
+function status(t,error=false){$('status').textContent=t;$('status').className=error?'error':''}function fail(e){status(e.message||String(e),true)}async function result(p){const {data,error}=await p;if(error)throw error;return data}function phone(v){v=v.trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[\s()-]/g,'');if(/^05\d{8}$/.test(v))v='+966'+v.slice(1);if(/^9665\d{8}$/.test(v))v='+'+v;if(!/^\+9665\d{8}$/.test(v))throw Error('أدخلي رقم جوال سعودي صحيح');return v}function table(headers,rows){const t=el('table'),h=el('tr');headers.forEach(x=>h.append(el('th',x)));t.append(h);rows.forEach(row=>{const tr=el('tr');row.forEach(x=>{const td=el('td');td.append(x instanceof Node?x:document.createTextNode(String(x??'')));tr.append(td)});t.append(tr)});return t}async function leaderboard(){const rows=await result(db.rpc('get_team_leaderboard'));$('podium').replaceChildren(...rows.slice(0,3).map((r,i)=>{const d=el('div');d.className='winner';const s=el('div',r.points_total);s.className='score';d.append(el('div','المركز '+(i+1)),el('strong',r.display_name),s);return d}));$('ranking').replaceChildren(table(['الترتيب','العضو','النقاط'],rows.map((r,i)=>[i+1,r.display_name,r.points_total])))}
+$('lookup').onsubmit=async e=>{e.preventDefault();try{const r=await result(db.rpc('lookup_team_member',{p_phone:phone($('phone').value)}));$('personal').replaceChildren(el('h3',r.found?r.display_name+' — '+r.points_total+' نقطة':'الرقم غير مسجل'));status('')}catch(e){fail(e)}};
+$('memberTab').onclick=()=>{$('member').hidden=false;$('admin').hidden=true;leaderboard().catch(fail)};$('adminTab').onclick=()=>{$('member').hidden=true;$('admin').hidden=false;check().catch(fail)};
+async function check(){const s=await result(db.auth.getSession());const allowed=s.session&&await result(db.rpc('is_team_admin'));$('loginBox').hidden=!!allowed;$('dashboard').hidden=!allowed;if(allowed)await load()}
+$('login').onsubmit=async e=>{e.preventDefault();try{await result(db.auth.signInWithPassword({email:$('email').value,password:$('password').value}));$('password').value='';await check();if($('dashboard').hidden){await db.auth.signOut();throw Error('الحساب غير مخول للإدارة')}status('تم تسجيل الدخول')}catch(e){fail(e)}};$('logout').onclick=async()=>{await db.auth.signOut();await check()};$('refresh').onclick=()=>load().catch(fail);
+async function load(){[members,activities,scores]=await Promise.all([result(db.from('team_members').select('*').order('display_name')),result(db.from('team_activities').select('*').order('sort_order')),result(db.from('team_activity_scores').select('*'))]);render();await audit()}
+function render(){const active=activities.filter(a=>a.is_active);$('sheet').replaceChildren(table(['العضو','الحالة',...active.map(a=>a.title),'الإجمالي'],members.map(m=>{const name=el('input');name.value=m.display_name;name.onchange=()=>saveMember(m,{display_name:name.value});const toggle=el('button',m.is_active?'نشط':'موقوف');toggle.onclick=()=>saveMember(m,{is_active:!m.is_active});return [name,toggle,...active.map(a=>{const input=el('input');input.type='number';input.step='1';input.value=scores.find(s=>s.phone===m.phone&&s.activity_id===a.id)?.points??0;input.onchange=async()=>{try{if(input.value===''||!Number.isInteger(Number(input.value)))throw Error('النقاط يجب أن تكون عدداً صحيحاً');await result(db.from('team_activity_scores').upsert({phone:m.phone,activity_id:a.id,points:Number(input.value)},{onConflict:'phone,activity_id'}));status('تم حفظ النقاط');await load()}catch(e){fail(e)}};return input}),m.points_total]})));$('activities').replaceChildren(...activities.map(a=>{const d=el('div');d.className='activity';const n=el('input');n.value=a.title;const o=el('input');o.type='number';o.value=a.sort_order;const b=el('button','حفظ');b.onclick=()=>saveActivity(a,{title:n.value,sort_order:Number(o.value)});const t=el('button',a.is_active?'إيقاف':'تفعيل');t.onclick=()=>saveActivity(a,{is_active:!a.is_active});d.append(n,o,b,t);return d}))}
+async function saveMember(m,patch){try{await result(db.from('team_members').update(patch).eq('phone',m.phone));await load();status('تم الحفظ')}catch(e){fail(e)}}async function saveActivity(a,patch){try{await result(db.from('team_activities').update(patch).eq('id',a.id));await load();status('تم الحفظ')}catch(e){fail(e)}}
+$('addMember').onsubmit=async e=>{e.preventDefault();try{await result(db.from('team_members').insert({phone:phone($('newPhone').value),display_name:$('newName').value.trim()}));e.target.reset();await load();status('تمت إضافة العضو')}catch(e){fail(e)}};$('addActivity').onsubmit=async e=>{e.preventDefault();try{await result(db.from('team_activities').insert({title:$('activityName').value.trim(),sort_order:Math.max(0,...activities.map(a=>a.sort_order))+1}));e.target.reset();await load();status('تمت إضافة الفعالية')}catch(e){fail(e)}};
+async function audit(){const rows=await result(db.from('team_audit_log').select('*').order('changed_at',{ascending:false}).limit(100));$('audit').replaceChildren(table(['العضو','الفعالية','قبل','بعد','التاريخ'],rows.map(r=>[members.find(m=>m.phone===r.phone)?.display_name||r.phone,activities.find(a=>a.id===r.activity_id)?.title||r.activity_id,r.old_points,r.new_points,new Date(r.changed_at).toLocaleString('ar-SA')])))}
+$('export').onclick=()=>{const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const rows=[['الاسم','الجوال',...activities.map(a=>a.title),'الإجمالي'],...members.map(m=>[m.display_name,m.phone,...activities.map(a=>scores.find(s=>s.phone===m.phone&&s.activity_id===a.id)?.points??0),m.points_total])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='team-points.csv';a.click();URL.revokeObjectURL(url)};leaderboard().catch(fail);
