@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <title>مساحة الفريق | نظام النقاط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="loginScreen" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">✦</div>
+      <div class="eyebrow">TEAM PERFORMANCE SPACE</div>
+      <h1>مساحة الفريق</h1>
+      <p class="muted login-copy">منصة موحدة لمتابعة الإنجاز والنقاط وتعزيز روح الفريق.</p>
+      <div class="login-divider"></div>
+      <label class="field-label" for="loginName">اسم الدخول</label>
+      <input id="loginName" class="field" type="text" placeholder="اكتبي اسم المستخدم" autocomplete="username">
+      <label class="field-label" for="loginPassword">كلمة المرور</label>
+      <input id="loginPassword" class="field" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+      <button id="loginBtn" class="btn btn-primary full">تسجيل الدخول <span>←</span></button>
+      <p id="loginError" class="error-text"></p>
+      <div class="demo-box">
+        <div class="demo-title"><span class="live-dot"></span> تجربة النموذج</div>
+        <div class="demo-actions">
+          <button id="demoAdmin" class="btn btn-outline">دخول القائدة</button>
+          <button id="demoMember" class="btn btn-outline">دخول عضو</button>
+        </div>
+        <small>بيانات تجريبية للتعرف على الواجهة فقط.</small>
+      </div>
+    </section>
+    <div class="login-foot">نظام متابعة الأداء والمشاركة · إصدار تجريبي</div>
+  </main>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">✦</div><div><b>مساحة الفريق</b><small>TEAM SPACE</small></div></div>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav id="sideNav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> نظرة عامة</button>
+        <button class="nav-item admin-only" data-page="members"><span>♙</span> الأعضاء</button>
+        <button class="nav-item admin-only" data-page="points"><span>＋</span> إدارة النقاط</button>
+        <button class="nav-item" data-page="activity"><span>◷</span> سجل النشاط</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="support-card"><div class="support-icon">✧</div><b>كل إنجاز يُحسب</b><p>خطوة صغيرة اليوم تصنع فرقًا كبيرًا في الفريق.</p></div>
+        <button id="logoutBtn" class="logout-btn"><span>↪</span> تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><div class="breadcrumb">مساحة الفريق <span>/</span> <b id="pageTitle">نظرة عامة</b></div><div class="page-heading" id="welcomeHeading">مرحبًا بك 👋</div></div>
+        <div class="top-actions"><span class="date-chip" id="todayDate"></span><div class="user-chip"><div class="avatar" id="topAvatar">غ</div><div><b id="topName">القائدة</b><small id="topRole">مديرة النظام</small></div></div></div>
+      </header>
+
+      <div class="content">
+        <section id="overviewPage" class="page">
+          <div class="hero-banner">
+            <div><div class="eyebrow light">TEAM PERFORMANCE</div><h2 id="heroTitle">نحو إنجاز أكبر، معًا.</h2><p id="heroSubtitle">تابعي التقدم، احتفي بالجهود، واصنعي أثرًا يستمر.</p></div>
+            <div class="hero-symbol">✦</div>
+          </div>
+          <div id="adminStats" class="stats-grid admin-only">
+            <article class="stat-card"><div class="stat-top"><span>إجمالي النقاط</span><i class="stat-icon gold">✧</i></div><strong id="totalPoints">0</strong><small>مجموع نقاط أعضاء الفريق</small></article>
+            <article class="stat-card"><div class="stat-top"><span>أعضاء الفريق</span><i class="stat-icon blue">♙</i></div><strong id="memberCount">0</strong><small>إجمالي الأعضاء المسجلين</small></article>
+            <article class="stat-card"><div class="stat-top"><span>عمليات النقاط</span><i class="stat-icon purple">↗</i></div><strong id="transactionCount">0</strong><small>عمليات إضافة وخصم النقاط</small></article>
+            <article class="stat-card"><div class="stat-top"><span>متوسط النقاط</span><i class="stat-icon green">◎</i></div><strong id="averagePoints">0</strong><small>متوسط نقاط العضو الواحد</small></article>
+          </div>
+          <div id="memberSummary" class="member-summary hidden">
+            <article class="member-score-card"><div class="score-label">رصيد نقاطك الحالي</div><div class="score-number" id="myPoints">0</div><div class="score-foot">نقطة إنجاز <span>✦</span></div></article>
+            <article class="member-info-card"><div class="section-kicker">ملخص أدائك</div><h3 id="memberWelcome">أهلًا بك!</h3><p>هنا تتابعين نقاطك وسجل مشاركاتك. تفاصيل بقية الأعضاء غير متاحة في حساب العضو.</p><div class="member-mini-stats"><div><b id="myTransactions">0</b><small>عمليات مسجلة</small></div><div><b id="myLastDate">—</b><small>آخر تحديث</small></div></div></article>
+          </div>
+          <div class="section-row">
+            <div><div class="section-kicker">LATEST UPDATES</div><h3>آخر التحديثات</h3></div>
+            <button class="text-btn" data-goto="activity">عرض السجل الكامل ←</button>
+          </div>
+          <div id="overviewActivity" class="activity-list"></div>
+          <div id="leaderboardSection" class="section-block admin-only">
+            <div class="section-row"><div><div class="section-kicker">TEAM LEADERBOARD</div><h3>ترتيب الأعضاء</h3></div><span class="subtle-tag">مرئي لجميع الأعضاء</span></div>
+            <div class="table-wrap"><table><thead><tr><th>الترتيب</th><th>العضو</th><th>النقاط</th><th>مستوى الإنجاز</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="membersPage" class="page hidden">
+          <div class="section-row page-section-head"><div><div class="section-kicker">TEAM DIRECTORY</div><h2>أعضاء الفريق</h2><p class="muted">إدارة بيانات الأعضاء ومتابعة رصيد كل عضو.</p></div><button id="addMemberBtn" class="btn btn-primary">＋ إضافة عضو</button></div>
+          <div class="toolbar"><input id="memberSearch" class="field search-field" placeholder="ابحثي عن عضو..."><span id="membersTotal" class="subtle-tag"></span></div>
+          <div id="membersGrid" class="members-grid"></div>
+        </section>
+
+        <section id="pointsPage" class="page hidden">
+          <div class="section-kicker">POINTS MANAGEMENT</div><h2>إدارة النقاط</h2><p class="muted">سجّلي نقاط المشاركة والإنجاز مع توضيح سبب كل عملية.</p>
+          <div class="points-layout">
+            <div class="form-card">
+              <h3>تسجيل عملية نقاط</h3>
+              <form id="pointsForm">
+                <label class="field-label" for="pointMember">اختيار العضو</label><select id="pointMember" class="field" required></select>
+                <label class="field-label">نوع العملية</label><div class="toggle-row"><label class="toggle-option selected" id="addOption"><input type="radio" name="pointType" value="add" checked> <span>＋ إضافة نقاط</span></label><label class="toggle-option" id="deductOption"><input type="radio" name="pointType" value="deduct"> <span>− خصم نقاط</span></label></div>
+                <label class="field-label" for="pointAmount">عدد النقاط</label><input id="pointAmount" class="field" type="number" min="1" max="10000" placeholder="مثال: 10" required>
+                <label class="field-label" for="pointReason">سبب العملية</label><textarea id="pointReason" class="field textarea" placeholder="مثال: الالتزام بحضور الفعالية..." required></textarea>
+                <button class="btn btn-primary full" type="submit">حفظ العملية <span>←</span></button>
+              </form>
+            </div>
+            <div class="points-guide"><div class="guide-icon">✧</div><h3>معايير احتساب النقاط</h3><p>يمكن اعتماد معايير موحدة للفريق لضمان العدالة والوضوح في التقييم.</p><div class="guide-line"><span>الحضور والمشاركة</span><b>حسب التقييم</b></div><div class="guide-line"><span>إنجاز المهام</span><b>حسب التقييم</b></div><div class="guide-line"><span>المبادرات والتطوع</span><b>حسب التقييم</b></div><small>هذه أمثلة إرشادية، وتحدد القائدة قيمة النقاط المعتمدة.</small></div>
+          </div>
+        </section>
+
+        <section id="activityPage" class="page hidden">
+          <div class="section-kicker">ACTIVITY HISTORY</div><h2>سجل النشاط</h2><p class="muted" id="activityDescription">سجل عمليات النقاط المسجلة في النظام.</p>
+          <div class="toolbar"><input id="activitySearch" class="field search-field" placeholder="ابحثي بالاسم أو سبب العملية..."><span id="activityCount" class="subtle-tag"></span></div>
+          <div id="fullActivity" class="activity-list"></div>
+        </section>
+        <footer class="footer">مساحة الفريق <span>·</span> نظام متابعة النقاط والإنجاز</footer>
+      </div>
+    </section>
+  </div>
+
+  <div id="memberModal" class="modal hidden"><div class="modal-backdrop" data-close="memberModal"></div><div class="modal-card"><button class="modal-close" data-close="memberModal">×</button><div class="section-kicker">NEW TEAM MEMBER</div><h3>إضافة عضو جديد</h3><form id="memberForm"><label class="field-label" for="newMemberName">اسم العضو</label><input id="newMemberName" class="field" required placeholder="الاسم الكامل"><label class="field-label" for="newMemberEmail">اسم الدخول</label><input id="newMemberEmail" class="field" required placeholder="مثال: sara"><label class="field-label" for="newMemberPassword">كلمة مرور تجريبية</label><input id="newMemberPassword" class="field" required minlength="4" placeholder="4 أحرف على الأقل"><button class="btn btn-primary full">إضافة العضو</button><small class="form-note">في هذا النموذج التجريبي، بيانات الدخول محفوظة محليًا في المتصفح فقط.</small></form></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
